@@ -193,12 +193,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
 .qualtrics-stream > span { width: 6px; height: 6px; border-radius: 50%; background: #b8d79d; box-shadow: 0 0 0 4px rgb(184 215 157 / 14%); animation: pulse-dot 2s ease-in-out infinite; }
 .qualtrics-stream b { margin-left: auto; color: #f0b29a; font-weight: 400; }
 
+.agentmatch-video { min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #17211e; }
+.agentmatch-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.agentmatch-video-caption { position: absolute; right: 0; bottom: 0; left: 0; padding: 9px 12px; color: #d4dfd3; background: linear-gradient(transparent, rgb(23 33 30 / 92%)); font: 8px var(--mono); letter-spacing: .06em; pointer-events: none; }
+
 /* Side projects */
 .tinkering-strip { display: grid; grid-template-columns: .75fr 1.25fr; gap: 50px; margin-top: 59px; padding: 30px 0 0; border-top: 1px solid #c6c9bd; }
 .tinker-title { display: flex; align-items: flex-start; gap: 13px; }.tinker-star { color: var(--coral); font-size: 25px; animation: star-wiggle 5s ease-in-out infinite; }.tinker-title h3 { margin: 10px 0 0; font-size: 23px; letter-spacing: -.05em; }.tinker-title .eyebrow { font-size: 9px; }
 .tinker-list { display: grid; }
-.tinker-item { display: grid; grid-template-columns: 34px 1fr 20px; gap: 11px; align-items: center; min-height: 60px; border-bottom: 1px solid #cdd0c5; }.tinker-item:first-child { border-top: 1px solid #cdd0c5; }
-.tinker-num { color: #7c8c81; font: 9px var(--mono); }.tinker-item b { display: block; font-size: 12px; }.tinker-item small { display: block; margin-top: 3px; color: #707a73; font-size: 10px; }.tinker-arrow { color: var(--coral); font-size: 14px; transition: transform .2s ease; }.tinker-item:hover .tinker-arrow { transform: translate(3px,-3px); }
+.tinker-item { display: grid; grid-template-columns: 34px 1fr; gap: 11px; align-items: center; min-height: 60px; border-bottom: 1px solid #cdd0c5; }.tinker-item:first-child { border-top: 1px solid #cdd0c5; }
+.tinker-num { color: #7c8c81; font: 9px var(--mono); }.tinker-item b { display: block; font-size: 12px; }.tinker-item small { display: block; margin-top: 3px; color: #707a73; font-size: 10px; }
 
 /* Career and personal details */
 .experience-section { position: relative; }

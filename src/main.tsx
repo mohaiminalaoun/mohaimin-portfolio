@@ -127,7 +127,7 @@ function AiSection() {
 function ProjectCard({ project, index }: { project: typeof siteContent.projects[number]; index: number }) {
   return (
     <article className={`project-card project-card-${index + 1}`}>
-      <div className="project-card-header"><span className="project-number">{project.number}<span> / 03</span></span><span className="project-kind">{project.kind}</span></div>
+      <div className="project-card-header"><span className="project-number">{project.number}<span> / 04</span></span><span className="project-kind">{project.kind}</span></div>
       <div className="project-card-body">
         <div className="project-copy"><h3>{project.name}<span className="project-title-mark" aria-hidden="true">↗</span></h3><p className="project-description">{project.description}</p><p className="project-detail">{project.detail}</p>
           <div className="project-bottom"><span className="project-stack">{project.stack}</span>{project.href && <a className="project-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a>}{project.repoHref && <a className="project-link" href={project.repoHref} target="_blank" rel="noopener noreferrer">View the repo<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a>}{index === 0 && <a className="project-link" href="https://www.novagrapple.com/create" target="_blank" rel="noopener noreferrer">Try quick build<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a>}</div>
@@ -153,6 +153,19 @@ function ProjectArtwork({ index }: { index: number }) {
     </div>
   );
   if (index === 1) return (
+    <div className="project-art agentmatch-video" aria-label="AgentMatch hackathon demo video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/d3HOS9euXQo?autoplay=0&rel=0"
+        title="AgentMatch hackathon demo"
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+      <span className="agentmatch-video-caption">AGENTMATCH · META GLOBAL AI HACKATHON DEMO</span>
+    </div>
+  );
+  if (index === 2) return (
     <div className="project-art sb-art" aria-label="ScoreBetter practice and answer review screens">
       <a className="sb-shot sb-shot-practice" href="https://github.com/mohaiminalaoun/scorebetter" target="_blank" rel="noopener noreferrer" aria-label="Open ScoreBetter on GitHub, shown in SAT practice mode">
         <img src="/images/scorebetter-practice.png" alt="ScoreBetter SAT Reading and Writing practice question with Answer, Maybe, and Eliminate controls" width="1436" height="1318" loading="lazy" />
@@ -163,9 +176,9 @@ function ProjectArtwork({ index }: { index: number }) {
       <span className="sb-art-label">ANSWER · MAYBE · ELIMINATE <span aria-hidden="true">↗</span></span>
     </div>
   );
-  return (
+  if (index === 3) return (
     <div className="project-art qualtrics-art" role="img" aria-label="Dashboard migration flow: legacy dashboard, structured Claude plans, and streamed progress, with rebuild time reduced from about 30 minutes to 5">
-      <div className="qualtrics-art-head"><span>QUALTRICS / INTERNAL TOOL</span><span>01 — 03</span></div>
+      <div className="qualtrics-art-head"><span>QUALTRICS / INTERNAL TOOL</span><span>01 / 04</span></div>
       <div className="qualtrics-metric"><strong>~30 <i>→</i> ~5</strong><span>minutes per dashboard rebuild</span></div>
       <div className="qualtrics-flow">
         <div className="qualtrics-node"><small>INPUT</small><b>Legacy dashboard</b></div>
@@ -183,9 +196,9 @@ function ProjectsSection() {
   return (
     <section className="projects-section section-space" id="projects" aria-labelledby="projects-title">
       <div className="section-wrap">
-        <div className="section-heading-row projects-heading"><div><div className="eyebrow"><span className="section-index">01</span> PRODUCTS & SYSTEMS</div><h2 id="projects-title">Products I’m building.<br /><span>Systems I’ve worked on.</span></h2></div><p className="section-lede">I like designing the seams too: API boundaries, coordinating services, and what happens when a dependency fails. Here are two products I’m building and systems work from Qualtrics.</p></div>
+        <div className="section-heading-row projects-heading"><div><div className="eyebrow"><span className="section-index">01</span> PRODUCTS & SYSTEMS</div><h2 id="projects-title">Products I’m building.<br /><span>Systems I’ve worked on.</span></h2></div><p className="section-lede">I like designing the seams too: API boundaries, coordinating services, and what happens when a dependency fails. Here are three products I’m building and systems work from Qualtrics.</p></div>
         <div className="projects-list">{siteContent.projects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} />)}</div>
-        <div className="tinkering-strip" id="tinkering"><div className="tinker-title"><span className="tinker-star" aria-hidden="true">✳</span><div><span className="eyebrow">SIDE QUESTS</span><h3>Small things, built to learn.</h3></div></div><div className="tinker-list">{siteContent.tinkering.map((item, index) => <div className="tinker-item" key={item.name}><span className="tinker-num">0{index + 1}</span><span><b>{item.name}</b><small>{item.note}</small></span><span className="tinker-arrow" aria-hidden="true">↗</span></div>)}</div></div>
+        <div className="tinkering-strip" id="tinkering"><div className="tinker-title"><span className="tinker-star" aria-hidden="true">✳</span><div><span className="eyebrow">SIDE QUESTS</span><h3>Small things, built to learn.</h3></div></div><div className="tinker-list">{siteContent.tinkering.map((item, index) => <div className="tinker-item" key={item.name}><span className="tinker-num">0{index + 1}</span><span><b>{item.name}</b><small>{item.note}</small></span></div>)}</div></div>
       </div>
     </section>
   );
@@ -230,7 +243,7 @@ function AboutSection() {
   return (
     <section className="about-section section-wrap section-space" id="about" aria-labelledby="about-title">
       <div className="about-badge"><span className="badge-orbit" aria-hidden="true">✳</span><span>PERSON<br />BEHIND<br />THE BUILDS</span></div>
-      <div className="about-copy"><div className="eyebrow"><span className="section-index">05</span> A LITTLE CONTEXT</div><h2 id="about-title">Hi, I’m Mohaimin.<br /><span>I like owning the details.</span></h2><div className="about-paragraphs">{siteContent.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><div className="about-facts"><span>VANDERBILT CS ’17 · ENGINEERING TA</span><i>✳</i><span>RESTON, VA</span><i>✳</i><span>WHITE BELT, EMPHASIS ON WHITE BELT</span></div></div>
+      <div className="about-copy"><div className="eyebrow"><span className="section-index">05</span> A LITTLE CONTEXT</div><h2 id="about-title">Hi, I’m Mohaimin.<br /><span>I like owning the details.</span></h2><div className="about-paragraphs">{siteContent.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><div className="about-facts"><span>VANDERBILT CS ’17 · ENGINEERING TA</span><i>✳</i><span>RESTON, VA · OPEN TO REMOTE</span><i>✳</i><span>BLUE BELT, EMPHASIS ON BLUE BELT</span></div></div>
     </section>
   );
 }
